@@ -1,0 +1,48 @@
+{:paths ["src"]
+
+ :deps {org.clojure/clojure {:mvn/version "1.12.2"}}
+
+ :aliases
+   {:api-dev
+     {:extra-paths ["dev", "resources"]
+      :extra-deps {nrepl/nrepl {:mvn/version "1.6.0"}
+                   cider/cider-nrepl {:mvn/version "0.58.0"}
+                   cider/piggieback {:mvn/version "0.6.1"}
+                   ring/ring-core {:mvn/version "1.15.3"}
+                   ring/ring-jetty-adapter {:mvn/version "1.15.3"}
+                   ring-cors/ring-cors {:mvn/version "0.1.13"}
+                   metosin/reitit {:mvn/version "0.10.1"}
+                   metosin/malli {:mvn/version "0.20.1"}
+                   ring/ring-devel {:mvn/version "1.15.3"}
+                   clojure.java-time/clojure.java-time {:mvn/version "1.3.0"}
+                   com.github.seancorfield/next.jdbc {:mvn/version "1.3.1093"}
+                   hikari-cp/hikari-cp {:mvn/version "4.0.0"}
+                   org.xerial/sqlite-jdbc {:mvn/version "3.51.2.0"}
+                   migratus/migratus {:mvn/version "1.6.5"}
+                   com.github.seancorfield/honeysql
+                     {:mvn/version "2.7.1368"}} 
+      :main-opts ["-m" "nrepl.cmdline"
+                  "--middleware" "[cider.nrepl/cider-middleware]"
+                  "--interactive"]}
+    :api
+      {:extra-paths ["resources"]
+       :extra-deps {ring/ring-core {:mvn/version "1.15.3"}
+                    ring/ring-jetty-adapter {:mvn/version "1.15.3"}
+                    ring-cors/ring-cors {:mvn/version "0.1.13"}
+                    metosin/reitit {:mvn/version "0.10.1"}
+                    clojure.java-time/clojure.java-time {:mvn/version "1.3.0"}
+                    com.github.seancorfield/next.jdbc
+                      {:mvn/version "1.3.1093"}
+                    hikari-cp/hikari-cp {:mvn/version "4.0.0"}
+                    org.xerial/sqlite-jdbc {:mvn/version "3.51.2.0"}
+                    migratus/migratus {:mvn/version "1.6.5"}
+                    com.github.seancorfield/honeysql
+                      {:mvn/version "2.7.1368"}} 
+       :main-opts ["-m" "app.api.main"]}
+    :client
+      {:extra-paths []
+       :extra-deps {thheller/shadow-cljs {:mvn/version "2.28.20"}
+                    no.cjohansen/replicant {:mvn/version "2025.12.1"}
+                    metosin/reitit {:mvn/version "0.10.1"}
+                    metosin/malli {:mvn/version "0.20.1"}
+                    cljs-ajax/cljs-ajax {:mvn/version "0.8.4"}}}}}

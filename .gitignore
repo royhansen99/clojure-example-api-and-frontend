@@ -1,0 +1,9 @@
+.lsp/
+.cpcache/
+.nrepl-port
+.shadow-cljs/
+.clj-kondo/
+java/
+node_modules/
+db.sqlite
+resources/public/js/

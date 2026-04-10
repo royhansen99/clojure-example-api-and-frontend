@@ -1,0 +1,47 @@
+CREATE TABLE IF NOT EXISTS users (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  first_name TEXT NOT NULL,
+  last_name TEXT NOT NULL,
+  email TEXT,
+  phone TEXT,
+  created_at TEXT NOT NULL
+); 
+
+--;;
+
+CREATE TABLE IF NOT EXISTS events (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL,
+  price DECIMAL(18,2), 
+  created_at TEXT NOT NULL
+); 
+
+--;;
+
+CREATE TABLE IF NOT EXISTS event_options (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  event_id INTEGER NOT NULL,
+  name TEXT NOT NULL,
+  FOREIGN KEY (event_id) REFERENCES events (id) ON DELETE RESTRICT
+); 
+
+--;;
+
+CREATE TABLE IF NOT EXISTS submissions (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL,
+  event_id INTEGER NOT NULL,
+  created_at TEXT NOT NULL,
+  FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE RESTRICT,
+  FOREIGN KEY (event_id) REFERENCES events (id) ON DELETE RESTRICT
+);
+
+--;;
+
+CREATE TABLE IF NOT EXISTS submission_options (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  submission_id INTEGER NOT NULL,
+  option_id INTEGER NOT NULL,
+  FOREIGN KEY (submission_id) REFERENCES submissions (id) ON DELETE RESTRICT,
+  FOREIGN KEY (option_id) REFERENCES event_options (id) ON DELETE RESTRICT
+);

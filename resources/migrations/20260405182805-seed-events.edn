@@ -1,0 +1,4 @@
+{:ns app.api.migrations.seed-events
+ :up-fn migrate-up
+ :down-fn migrate-down
+ :transaction? false}
